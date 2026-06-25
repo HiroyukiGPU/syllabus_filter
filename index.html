@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>神山まるごと高専 シラバスフィルター 2026</title>
+<style>
+  :root{
+    --bg:#0f1420; --panel:#161d2e; --panel2:#1d2740; --line:#2a3550;
+    --ink:#eaf0ff; --mut:#93a0bd; --acc:#4ade80; --acc2:#38bdf8;
+    --gen:#38bdf8; --spe:#f59e0b;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:linear-gradient(180deg,#0c111b,#0f1420 240px);
+    color:var(--ink); font-family:"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  header{
+    padding:28px 20px 18px; max-width:1100px; margin:0 auto;
+  }
+  .eyebrow{color:var(--acc); font-size:13px; letter-spacing:.18em; font-weight:700;}
+  h1{margin:6px 0 4px; font-size:26px; letter-spacing:.01em;}
+  .sub{color:var(--mut); font-size:14px;}
+  .wrap{max-width:1100px; margin:0 auto; padding:0 20px 60px;}
+
+  .controls{
+    position:sticky; top:0; z-index:5; padding:14px 0 10px;
+    background:linear-gradient(180deg,#0f1420 80%,transparent);
+  }
+  .searchrow{display:flex; gap:10px; flex-wrap:wrap; align-items:center;}
+  .search{
+    flex:1; min-width:220px; display:flex; align-items:center; gap:8px;
+    background:var(--panel); border:1px solid var(--line); border-radius:12px;
+    padding:10px 14px;
+  }
+  .search input{
+    flex:1; background:transparent; border:0; outline:0; color:var(--ink); font-size:15px;
+  }
+  .search svg{flex:0 0 18px; opacity:.6}
+  .count{color:var(--mut); font-size:13px; white-space:nowrap;}
+
+  .seg{display:flex; gap:6px;}
+  .seg button{
+    background:var(--panel); color:var(--mut); border:1px solid var(--line);
+    padding:8px 14px; border-radius:10px; cursor:pointer; font-size:13px; font-weight:700;
+  }
+  .seg button.on{background:var(--panel2); color:var(--ink); border-color:#42537e;}
+
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;}
+  .chip{
+    background:var(--panel); border:1px solid var(--line); color:var(--mut);
+    padding:6px 12px; border-radius:999px; cursor:pointer; font-size:13px;
+    display:flex; align-items:center; gap:7px; transition:.12s;
+  }
+  .chip:hover{border-color:#42537e; color:var(--ink)}
+  .chip.on{background:var(--acc); color:#06210f; border-color:var(--acc); font-weight:800;}
+  .chip .n{font-size:11px; opacity:.8}
+  .chip.on .n{opacity:.7}
+
+  .group{margin-top:26px;}
+  .ghead{display:flex; align-items:center; gap:10px; margin:0 0 12px;}
+  .gdot{width:10px;height:10px;border-radius:3px;background:var(--mut)}
+  .ghead h2{font-size:15px; margin:0; letter-spacing:.04em;}
+  .ghead .gc{color:var(--mut); font-size:12px;}
+
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:12px;}
+  .card{
+    display:flex; flex-direction:column; gap:10px; text-decoration:none; color:inherit;
+    background:var(--panel); border:1px solid var(--line); border-radius:14px;
+    padding:15px 15px 13px; cursor:pointer; transition:.13s;
+  }
+  .card:hover{transform:translateY(-2px); border-color:#42537e; background:var(--panel2);}
+  .card .top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px;}
+  .card .nm{font-size:16px; font-weight:700; line-height:1.4;}
+  .badge{font-size:10.5px; font-weight:800; padding:3px 8px; border-radius:6px; white-space:nowrap;}
+  .b-gen{background:rgba(56,189,248,.16); color:#7dd3fc;}
+  .b-spe{background:rgba(245,158,11,.16); color:#fbbf24;}
+  .card .meta{display:flex; align-items:center; justify-content:space-between; color:var(--mut); font-size:12px;}
+  .card .cat{display:flex; align-items:center; gap:6px;}
+  .card .open{color:var(--acc2); font-weight:700;}
+
+  .empty{color:var(--mut); text-align:center; padding:60px 0; font-size:15px;}
+  footer{color:var(--mut); font-size:12px; text-align:center; padding:30px 20px 10px; line-height:1.7}
+  a.lk{color:var(--acc2)}
+  @media(max-width:560px){ h1{font-size:21px} .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))} }
+</style>
+</head>
+<body>
+<header>
+  <div class="eyebrow">KAMIYAMA MARUGOTO KOSEN</div>
+  <h1>シラバスフィルター <span style="color:var(--mut);font-weight:400;font-size:18px">2026年度</span></h1>
+  <div class="sub">教科ごとに分別 ・ 絞り込み ・ カードを押すと該当ページのシラバスを開きます</div>
+</header>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="searchrow">
+      <label class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="q" type="search" placeholder="科目名で検索（例: プログラミング, 英語, 数学）" autocomplete="off">
+      </label>
+      <div class="seg" id="seg">
+        <button data-div="all" class="on">すべて</button>
+        <button data-div="一般科目">一般科目</button>
+        <button data-div="専門科目">専門科目</button>
+      </div>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div id="results"></div>
+</div>
+
+<footer>
+  出典: 神山まるごと高等専門学校 シラバス 2026年度（<code>syllabus.pdf</code>, 全83ページ・67科目）<br>
+  科目名・ページは目次から抽出。本文PDFは特殊フォントのため自動抽出不可 → 各カードからPDF該当ページを直接参照します。
+</footer>
+
+<script>
+const DATA = [{"name":"文章表現","page":17,"division":"一般科目","category":"国語"},{"name":"国語Ⅰ","page":18,"division":"一般科目","category":"国語"},{"name":"国語Ⅱ","page":19,"division":"一般科目","category":"国語"},{"name":"英語Ⅰ","page":20,"division":"一般科目","category":"英語"},{"name":"英語Ⅱ","page":21,"division":"一般科目","category":"英語"},{"name":"英語Ⅲ","page":22,"division":"一般科目","category":"英語"},{"name":"英語Ⅳ","page":23,"division":"一般科目","category":"英語"},{"name":"歴史","page":24,"division":"一般科目","category":"社会"},{"name":"現代社会A","page":25,"division":"一般科目","category":"社会"},{"name":"現代社会B","page":26,"division":"一般科目","category":"社会"},{"name":"倫理","page":27,"division":"一般科目","category":"社会"},{"name":"心理学","page":28,"division":"一般科目","category":"心理・認知"},{"name":"基礎数学Ⅰ","page":29,"division":"一般科目","category":"数学"},{"name":"基礎数学Ⅱ","page":30,"division":"一般科目","category":"数学"},{"name":"代数幾何学","page":31,"division":"一般科目","category":"数学"},{"name":"微分積分学","page":32,"division":"一般科目","category":"数学"},{"name":"解析学Ⅰ","page":33,"division":"一般科目","category":"数学"},{"name":"解析学Ⅱ","page":34,"division":"一般科目","category":"数学"},{"name":"確率統計学","page":35,"division":"一般科目","category":"数学"},{"name":"離散数学","page":36,"division":"一般科目","category":"数学"},{"name":"物理","page":37,"division":"一般科目","category":"理科"},{"name":"化学","page":38,"division":"一般科目","category":"理科"},{"name":"認知科学","page":39,"division":"一般科目","category":"心理・認知"},{"name":"保健体育Ⅰ","page":40,"division":"一般科目","category":"保健体育"},{"name":"保健体育Ⅱ","page":41,"division":"一般科目","category":"保健体育"},{"name":"保健体育Ⅲ","page":42,"division":"一般科目","category":"保健体育"},{"name":"保健体育Ⅳ","page":43,"division":"一般科目","category":"保健体育"},{"name":"表現基礎","page":44,"division":"一般科目","category":"デザイン基礎"},{"name":"グラフィックデザイン","page":45,"division":"一般科目","category":"デザイン基礎"},{"name":"写真・映像デザイン","page":46,"division":"一般科目","category":"デザイン基礎"},{"name":"ITブートキャンプ","page":47,"division":"専門科目","category":"情報・工学"},{"name":"情報工学基礎","page":48,"division":"専門科目","category":"情報・工学"},{"name":"基礎プログラミングⅠ","page":49,"division":"専門科目","category":"プログラミング"},{"name":"基礎プログラミングⅡ","page":50,"division":"専門科目","category":"プログラミング"},{"name":"プログラミング演習Ⅰ","page":51,"division":"専門科目","category":"プログラミング"},{"name":"プログラミング演習Ⅱ","page":52,"division":"専門科目","category":"プログラミング"},{"name":"応用プログラミング","page":53,"division":"専門科目","category":"プログラミング"},{"name":"WebプログラミングⅠ","page":54,"division":"専門科目","category":"プログラミング"},{"name":"WebプログラミングⅡ","page":55,"division":"専門科目","category":"プログラミング"},{"name":"電気電子工学基礎","page":56,"division":"専門科目","category":"情報・工学"},{"name":"アルゴリズム","page":57,"division":"専門科目","category":"情報・工学"},{"name":"IoTシステム","page":58,"division":"専門科目","category":"情報・工学"},{"name":"コンピュータアーキテクチャ","page":59,"division":"専門科目","category":"情報・工学"},{"name":"統計データ分析","page":60,"division":"専門科目","category":"情報・工学"},{"name":"人工知能","page":61,"division":"専門科目","category":"情報・工学"},{"name":"電子回路","page":62,"division":"専門科目","category":"情報・工学"},{"name":"エディトリアルデザイン","page":63,"division":"専門科目","category":"デザイン専門"},{"name":"Webデザイン","page":64,"division":"専門科目","category":"デザイン専門"},{"name":"UI/UXデザイン","page":65,"division":"専門科目","category":"デザイン専門"},{"name":"建築デザイン","page":66,"division":"専門科目","category":"デザイン専門"},{"name":"プロダクトデザイン","page":67,"division":"専門科目","category":"デザイン専門"},{"name":"3DCG&CADデザイン","page":68,"division":"専門科目","category":"デザイン専門"},{"name":"建築ワークショップ演習","page":69,"division":"専門科目","category":"ワークショップ"},{"name":"アートワークショップ演習","page":70,"division":"専門科目","category":"ワークショップ"},{"name":"循環型プロダクトワークショップ演習","page":71,"division":"専門科目","category":"ワークショップ"},{"name":"アントレプレナーシップ概論","page":72,"division":"専門科目","category":"起業・地域"},{"name":"アントレプレナーシップ演習","page":73,"division":"専門科目","category":"起業・地域"},{"name":"ネイバーフッド概論A","page":74,"division":"専門科目","category":"起業・地域"},{"name":"ネイバーフッド演習","page":75,"division":"専門科目","category":"起業・地域"},{"name":"起業家探究","page":76,"division":"専門科目","category":"探究"},{"name":"建築家探究","page":77,"division":"専門科目","category":"探究"},{"name":"エンジニア探究","page":78,"division":"専門科目","category":"探究"},{"name":"デザイナー探究","page":79,"division":"専門科目","category":"探究"},{"name":"アーティスト探究","page":80,"division":"専門科目","category":"探究"},{"name":"デザイン・エンジニアリング実践","page":81,"division":"専門科目","category":"実践"},{"name":"デザイン・エンジニアリング演習","page":82,"division":"専門科目","category":"実践"},{"name":"インターンシップ","page":83,"division":"専門科目","category":"実践"}];
+
+const PDF = "syllabus.pdf";
+// category -> division (for ordering / dot color)
+const CAT_ORDER = ["国語","英語","社会","数学","理科","心理・認知","保健体育","デザイン基礎",
+  "プログラミング","情報・工学","デザイン専門","ワークショップ","起業・地域","探究","実践"];
+
+let state = { div:"all", cats:new Set(), q:"" };
+
+const $ = s => document.querySelector(s);
+const results = $("#results"), chipsEl = $("#chips"), countEl = $("#count");
+
+function catCounts(){
+  const m = {};
+  DATA.forEach(d=>{ m[d.category]=(m[d.category]||0)+1; });
+  return m;
+}
+function buildChips(){
+  const counts = catCounts();
+  chipsEl.innerHTML = "";
+  CAT_ORDER.forEach(cat=>{
+    const b = document.createElement("button");
+    b.className = "chip" + (state.cats.has(cat)?" on":"");
+    b.innerHTML = `${cat} <span class="n">${counts[cat]||0}</span>`;
+    b.onclick = ()=>{ state.cats.has(cat)?state.cats.delete(cat):state.cats.add(cat); buildChips(); render(); };
+    chipsEl.appendChild(b);
+  });
+}
+
+function filtered(){
+  const q = state.q.trim().toLowerCase();
+  return DATA.filter(d=>{
+    if(state.div!=="all" && d.division!==state.div) return false;
+    if(state.cats.size && !state.cats.has(d.category)) return false;
+    if(q && !(d.name.toLowerCase().includes(q) || d.category.toLowerCase().includes(q))) return false;
+    return true;
+  });
+}
+
+function render(){
+  const list = filtered();
+  countEl.textContent = `${list.length} / ${DATA.length} 科目`;
+  results.innerHTML = "";
+  if(!list.length){ results.innerHTML = `<div class="empty">該当する科目がありません</div>`; return; }
+
+  // group by category, in CAT_ORDER
+  const byCat = {};
+  list.forEach(d=>{ (byCat[d.category]=byCat[d.category]||[]).push(d); });
+  CAT_ORDER.filter(c=>byCat[c]).forEach(cat=>{
+    const items = byCat[cat];
+    const div = items[0].division;
+    const g = document.createElement("section"); g.className="group";
+    g.innerHTML = `<div class="ghead">
+        <span class="gdot" style="background:${div==='一般科目'?'var(--gen)':'var(--spe)'}"></span>
+        <h2>${cat}</h2><span class="gc">${div} ・ ${items.length}科目</span></div>`;
+    const grid = document.createElement("div"); grid.className="grid";
+    items.forEach(d=>{
+      const a = document.createElement("a");
+      a.className="card"; a.href = `${PDF}#page=${d.page}`; a.target="_blank"; a.rel="noopener";
+      const isGen = d.division==="一般科目";
+      a.innerHTML = `
+        <div class="top">
+          <span class="nm">${d.name}</span>
+          <span class="badge ${isGen?'b-gen':'b-spe'}">${isGen?'一般':'専門'}</span>
+        </div>
+        <div class="meta">
+          <span class="cat">${d.category}</span>
+          <span class="open">P.${d.page} ↗</span>
+        </div>`;
+      grid.appendChild(a);
+    });
+    g.appendChild(grid); results.appendChild(g);
+  });
+}
+
+// wire controls
+$("#q").addEventListener("input", e=>{ state.q=e.target.value; render(); });
+document.querySelectorAll("#seg button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll("#seg button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); state.div=b.dataset.div; render();
+  };
+});
+
+buildChips(); render();
+</script>
+</body>
+</html>
